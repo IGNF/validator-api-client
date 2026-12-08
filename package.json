@@ -1,6 +1,6 @@
 {
   "name": "@ignf/validator-client",
-  "version": "0.6.7",
+  "version": "0.6.8",
   "description": "Démonstrateur React pour IGNF/validator-api",
   "main": "dist/validator-client.js",
   "files": [
@@ -29,12 +29,12 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@babel/core": "^8.0.6",
-    "@babel/plugin-transform-dynamic-import": "^8.0.1",
-    "@babel/plugin-transform-modules-commonjs": "^8.0.1",
-    "@babel/preset-react": "^8.0.1",
+    "@babel/core": "^8.1.5",
+    "@babel/plugin-transform-dynamic-import": "^8.1.5",
+    "@babel/plugin-transform-modules-commonjs": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "babel-jest": "^30.4.1",
     "babel-loader": "^10.1.1",
@@ -44,20 +44,20 @@
     "helmet": "^8.3.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "js-yaml": "^5.4.2",
-    "marked": "^18.0.14",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
     "react": "^19.3.0",
     "react-data-table-component": "^8.11.0",
     "react-dom": "^19.3.0",
-    "react-router-dom": "^7.18.4",
+    "react-router-dom": "^7.18.7",
     "style-loader": "^4.0.0",
     "swagger-ui-dist": "^5.33.1",
     "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.111.1",
-    "webpack-cli": "^7.2.3"
+    "webpack-cli": "^7.3.3"
   },
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.2",
     "minimatch": "^11.0.8"
   }
 }
