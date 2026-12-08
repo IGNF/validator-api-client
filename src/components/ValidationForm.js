@@ -5,6 +5,7 @@ import AccessRequired from './AccessRequired';
 import AuthContext from './AuthContext';
 import Loading from './Loading';
 import UploadProgress from './UploadProgress';
+import ValidationArguments from './ValidationArguments';
 import readJsonResponse from '../api/readJsonResponse';
 import uploadDataset from '../api/uploadDataset';
 import { formatSize, getFileSizeError, getFilenameError } from '../data/datasetName';
@@ -28,6 +29,20 @@ const standardGroups = standards.reduce(function (groups, standard, index) {
     group.options.push({ standard, index });
     return groups;
 }, []);
+
+/**
+ * Arguments sent to the API for a standard (except the projection chosen by the user).
+ * Returns a new object : defaultArguments is shared by all the validations of the standard.
+ *
+ * @param {Object} standard
+ * @returns {Object}
+ */
+export function standardArguments(standard) {
+    return Object.assign({}, standard.defaultArguments, {
+        model: standard.url,
+        plugins: standard.plugins
+    });
+}
 
 /**
  * Error message if the file can't be accepted by the API (name or size), null otherwise.
@@ -63,7 +78,6 @@ class ValidationForm extends React.Component {
         this.handleSubmit = this.handleSubmit.bind(this);
         this.postFile = this.postFile.bind(this);
         this.onChangeFile = this.onChangeFile.bind(this);
-        this.fileLabelRef = React.createRef();
         this.onChangeStandard = this.onChangeStandard.bind(this);
         this.onChangeSrs = this.onChangeSrs.bind(this);
     }
@@ -143,9 +157,6 @@ class ValidationForm extends React.Component {
             file: file,
             error: file ? getFileError(file) : null
         });
-        if (this.fileLabelRef && this.fileLabelRef.current) {
-            this.fileLabelRef.current.textContent = file ? file.name : 'Choisissez une archive sur votre ordinateur...';
-        }
     }
 
     /**
@@ -186,11 +197,8 @@ class ValidationForm extends React.Component {
         const url = `${config.validatorApiUrl}/validations/${uid}`;
 
         const standard = standards[this.state.standardIndex];
-        // copy : defaultArguments is shared by all the validations of the standard
-        const args = Object.assign({}, standard.defaultArguments, {
-            srs: this.state.srs,
-            model: standard.url,
-            plugins: standard.plugins
+        const args = Object.assign(standardArguments(standard), {
+            srs: this.state.srs
         });
 
         return fetch(url, {
@@ -200,6 +208,18 @@ class ValidationForm extends React.Component {
                 'Content-Type': 'application/json'
             }
         });
+    }
+
+    /**
+     * Arguments sent with the selected standard (the projection is chosen below).
+     */
+    renderStandard() {
+        return (
+            <details>
+                <summary>Paramètres du modèle</summary>
+                <ValidationArguments args={standardArguments(standards[this.state.standardIndex])} />
+            </details>
+        );
     }
 
     render() {
@@ -249,6 +269,10 @@ class ValidationForm extends React.Component {
                             </select>
                         </div>
                     </div>
+                    {/* whole width : the arguments table is hard to read in the column of the select */}
+                    <div className="form-group">
+                        {this.renderStandard()}
+                    </div>
                     <div className="form-group row">
                         <label htmlFor="srsSelect" className="col-sm-4 col-form-label">Sélectionnez la projection de vos données</label>
                         <div className="col-sm-8">
@@ -262,13 +286,17 @@ class ValidationForm extends React.Component {
 
                     <div className="input-group form-group">
                         <input type="file" className="custom-file-input" id="fileInput" accept="application/zip" onChange={this.onChangeFile} disabled={this.state.patience} />
-                        <label ref={this.fileLabelRef} className="custom-file-label" htmlFor="fileInput" placeholder="Ouvrir...">
-                            Choisissez une archive sur votre ordinateur...
+                        <label className="custom-file-label" htmlFor="fileInput" placeholder="Ouvrir...">
+                            {this.state.file ? this.state.file.name : (
+                                <>
+                                    Choisissez une archive sur votre ordinateur...
+                                    {config.maxUploadSize && (
+                                        <span className="text-muted ml-2">Archive .zip de {formatSize(config.maxUploadSize)} maximum.</span>
+                                    )}
+                                </>
+                            )}
                         </label>
                     </div>
-                    {config.maxUploadSize && (
-                        <p className="form-text text-muted">Archive .zip de {formatSize(config.maxUploadSize)} maximum.</p>
-                    )}
 
                     <div className="form-group text-center">
                         <button type="submit" name="archive" className="btn btn--plain btn--primary btn-width--lg" disabled={this.state.patience}>

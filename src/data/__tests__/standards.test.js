@@ -32,6 +32,26 @@ describe('standards', () => {
         });
     });
 
+    test('GPU standards use the arguments of gpu-site', () => {
+        const gpu = standards.filter((standard) => standard.category.startsWith('GPU - '));
+        expect(gpu.length).toBeGreaterThan(0);
+        gpu.forEach((standard) => {
+            expect(standard.plugins).toBe('CNIG');
+            expect(standard.defaultArguments).toEqual({
+                'complexity-tolerance': '[[-1, 500, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]',
+                'encoding': 'UTF-8'
+            });
+        });
+    });
+
+    test('DGPR standards do not send the deprecated dgpr-safe-simplify', () => {
+        const dgpr = standards.filter((standard) => standard.plugins === 'DGPR');
+        expect(dgpr.length).toBeGreaterThan(0);
+        dgpr.forEach((standard) => {
+            expect(standard.defaultArguments).not.toHaveProperty('dgpr-safe-simplify');
+        });
+    });
+
     test('GPU standards are naturally sorted within their category', () => {
         const sup = standards.filter((standard) => standard.category.startsWith('GPU - SUP_A - '));
         const names = sup.map((standard) => standard.name);

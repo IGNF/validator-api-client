@@ -5,6 +5,7 @@ import DataTable from 'react-data-table-component';
 import deleteValidationById from '../api/deleteValidationById';
 import listValidations from '../api/listValidations';
 import standards from '../data/standards';
+import { modelSource } from '../data/modelSource';
 
 import StatusBadge from './StatusBadge';
 import { ValidationResult } from './ValidationProperties';
@@ -32,7 +33,7 @@ function ownerLabel(row) {
 }
 
 /**
- * Nom du modèle : celui lu par le validateur, sinon celui de la liste des standards, sinon l'URL.
+ * Nom du modèle : celui lu par le validateur, sinon celui de la liste des standards, sinon celui de l'URL.
  */
 function modelLabel(row) {
     const model = row.arguments && row.arguments.model;
@@ -44,7 +45,7 @@ function modelLabel(row) {
         return documentModel.name;
     }
     const standard = standards.find((standard) => standard.url === model);
-    return standard ? (standard.title || standard.name) : model;
+    return standard ? (standard.title || standard.name) : modelSource(model).name;
 }
 
 /**

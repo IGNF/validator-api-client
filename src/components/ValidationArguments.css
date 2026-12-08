@@ -1,0 +1,116 @@
+/*
+ * The theme gives every table large margins and a grey background to the th cells (1rem = 10px),
+ * and the validation page displays the arguments in a striped table : two classes to override it.
+ */
+/* framed panel, to distinguish the arguments from the form */
+.validation-arguments {
+    margin-top: .5rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.4rem;
+    background-color: #f6f8fa;
+    border: 1px solid #dfe3e8;
+    border-left: 4px solid var(--primary, #3993f3);
+    border-radius: 4px;
+}
+
+.validation-arguments .validation-arguments__group + .validation-arguments__group {
+    margin-top: 2rem;
+}
+
+.validation-arguments .validation-arguments__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 .5rem;
+    padding-bottom: .4rem;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--primary, #3993f3);
+    border-bottom: 2px solid var(--primary, #3993f3);
+}
+
+.validation-arguments .validation-arguments__heading .validation-arguments__name {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: normal;
+}
+
+.validation-arguments .validation-arguments__table,
+.validation-arguments .complexity-tolerance {
+    margin: 0;
+    font-size: inherit;
+    border-collapse: collapse;
+    background-color: transparent;
+}
+
+.validation-arguments .validation-arguments__table,
+.validation-arguments .complexity-tolerance {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.validation-arguments .complexity-tolerance__level {
+    width: 12%;
+}
+
+.validation-arguments .validation-arguments__table tr:nth-of-type(n),
+.validation-arguments .complexity-tolerance tr:nth-of-type(n) {
+    background-color: transparent;
+}
+
+.validation-arguments .validation-arguments__table th,
+.validation-arguments .validation-arguments__table td,
+.validation-arguments .complexity-tolerance th,
+.validation-arguments .complexity-tolerance td {
+    padding: .3rem 1.5rem .3rem 0;
+    text-align: left;
+    vertical-align: baseline;
+    font-weight: normal;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid #e3e7eb;
+}
+
+.validation-arguments .validation-arguments__table tr:last-child > *,
+.validation-arguments .complexity-tolerance tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.validation-arguments .validation-arguments__table th,
+.validation-arguments .complexity-tolerance__label {
+    width: 35%;
+}
+
+/* description in the tooltip */
+.validation-arguments__label {
+    cursor: help;
+    border-bottom: 1px dotted #adb5bd;
+}
+
+.validation-arguments .validation-arguments__table td.validation-arguments__technical {
+    width: 25%;
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.validation-arguments__name {
+    font-size: 1.2rem;
+    color: #6c757d;
+    cursor: help;
+}
+
+/* complexity thresholds */
+.validation-arguments .complexity-tolerance thead th {
+    font-size: 1.2rem;
+    color: #6c757d;
+}
+
+.validation-arguments .complexity-tolerance td,
+.validation-arguments .complexity-tolerance thead th:not(:first-child) {
+    padding-right: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}

@@ -6,6 +6,11 @@ pcrsStandards.forEach(function (standard) {
 import gpuStandards from './gpu-standards.json';
 gpuStandards.forEach(function (standard) {
     standard.plugins = 'CNIG';
+    standard.defaultArguments = {
+        // geometry complexity thresholds and encoding, as gpu-site (validator-cli.jar >= 4.7.3)
+        'complexity-tolerance': '[[-1, 500, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]',
+        'encoding': 'UTF-8'
+    };
 });
 
 import naviforestStandards from './naviforest-standards.json';
@@ -32,7 +37,7 @@ dgprStandards.forEach(function (standard) {
     standard.defaultArguments = {
         'dgpr-tolerance': 10,
         'dgpr-simplify': 2,
-        'dgpr-safe-simplify': true,
+        // no 'dgpr-safe-simplify' : deprecated, no effect (topology preserving simplification is always used)
         // inclusion and graph topology controls disabled (validator-cli.jar >= 4.6.2)
         'dgpr-skip-inclusion': true,
         'dgpr-skip-graph-topology': true,

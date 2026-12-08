@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 import ValidationProperties from '../ValidationProperties';
 
@@ -26,11 +26,32 @@ describe('ValidationProperties', () => {
         expect(screen.getByText('Actions')).toBeInTheDocument();
     });
 
-    it('falls back to the model url without document info', () => {
+    it('falls back to the model name from its url without document info', () => {
         render(<ValidationProperties validation={{ ...validation, document_info: null }} />);
 
-        expect(screen.getByText('https://example.org/cnig_PLU_2017.json')).toBeInTheDocument();
+        expect(screen.getByText('cnig_PLU_2017').closest('a')).toHaveAttribute('href', 'https://example.org/cnig_PLU_2017.json');
+        expect(screen.getByText('cnig_PLU_2017').closest('td')).toHaveTextContent('example.org › cnig_PLU_2017');
         expect(screen.queryByText('Emprise')).not.toBeInTheDocument();
+    });
+
+    it('renders the other arguments of the validation', () => {
+        render(<ValidationProperties validation={{
+            ...validation,
+            arguments: { ...validation.arguments, plugins: 'CNIG', 'delete-data': true },
+        }} />);
+
+        const row = screen.getByText('Paramètres').closest('tr');
+        expect(within(row).getByText('plugins').closest('tr')).toHaveTextContent(/^PluginsCNIG/);
+        expect(within(row).getByText('delete-data').closest('tr')).toHaveTextContent(/^Suppression des fichiersdès la fin de la validation/);
+        // model and srs have their own rows
+        expect(within(row).queryByText('srs')).not.toBeInTheDocument();
+        expect(within(row).queryByText('model')).not.toBeInTheDocument();
+    });
+
+    it('renders no arguments row with only the model and the projection', () => {
+        render(<ValidationProperties validation={validation} />);
+
+        expect(screen.queryByText('Paramètres')).not.toBeInTheDocument();
     });
 
     it.each([

@@ -1,7 +1,9 @@
 import React from 'react';
 
 import { Extent } from './DocumentInfo';
+import ModelLink from './ModelLink';
 import StatusBadge from './StatusBadge';
+import ValidationArguments from './ValidationArguments';
 import ValidationActions from './ValidationActions';
 
 // zip pre-validation errors (file, code, message) have no level : they are errors
@@ -40,6 +42,8 @@ function ValidationProperties({ validation }) {
     const documentInfo = validation.document_info;
     const modelName = documentInfo && documentInfo.documentModel && documentInfo.documentModel.name;
     const extent = documentInfo && documentInfo.documentExtent;
+    // model and srs are displayed in their own rows
+    const { model, srs, ...otherArgs } = args;
 
     return (
         <table className="table table-striped">
@@ -50,24 +54,22 @@ function ValidationProperties({ validation }) {
                         <StatusBadge status={validation.status} /> <ValidationResult validation={validation} />
                     </td>
                 </tr>
-                {args.model && (
+                {model && (
                     <tr>
                         <td>Modèle</td>
-                        <td>
-                            <a className="external-link"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                href={args.model}>
-                                {modelName || args.model}
-                                <span className="icon-external-link" aria-hidden="true"></span>
-                            </a>
-                        </td>
+                        <td><ModelLink url={model} name={modelName} /></td>
                     </tr>
                 )}
                 <tr>
                     <td>Projection</td>
-                    <td>{args.srs}</td>
+                    <td>{srs}</td>
                 </tr>
+                {Object.keys(otherArgs).length > 0 && (
+                    <tr>
+                        <td>Paramètres</td>
+                        <td className="text-left"><ValidationArguments args={otherArgs} /></td>
+                    </tr>
+                )}
                 {extent && (
                     <tr>
                         <td>Emprise</td>

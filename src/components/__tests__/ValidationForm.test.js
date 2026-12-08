@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import AuthContext from '../AuthContext';
@@ -52,9 +52,12 @@ describe('ValidationForm', () => {
     it('does not upload a file larger than the maximum size', () => {
         renderForm();
 
-        expect(screen.getByText('Archive .zip de 300 Mo maximum.')).toBeInTheDocument();
+        const label = document.querySelector('label[for="fileInput"]');
+        expect(label).toHaveTextContent('Choisissez une archive sur votre ordinateur...Archive .zip de 300 Mo maximum.');
 
         selectFile('PLU_2026.zip', 512 * 1024 * 1024);
+        // the label displays the selected file
+        expect(label).toHaveTextContent(/^PLU_2026\.zip$/);
         expect(screen.getByText(/^Fichier trop volumineux \(512 Mo\)/)).toBeInTheDocument();
 
         fireEvent.submit(document.querySelector('form'));
@@ -102,6 +105,23 @@ describe('ValidationForm', () => {
             plugins: 'DGPR',
         });
         expect(standards[index].defaultArguments).toEqual(defaultArguments);
+    });
+
+    it('displays the model and the arguments of the selected standard', () => {
+        const index = standards.findIndex((standard) => standard.plugins === 'DGPR');
+        renderForm();
+
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+
+        const details = screen.getByText('Paramètres du modèle').closest('details');
+        const value = (label) => within(details).getByText(label).closest('tr').querySelectorAll('td')[0];
+        expect(value('Modèle')).toHaveTextContent('validator-config-dgpr › directive_inondation_2019');
+        expect(value('Modèle').querySelector('a')).toHaveAttribute('href', standards[index].url);
+        expect(value('Plugins')).toHaveTextContent('DGPR');
+        expect(value('Tolérance de comparaison')).toHaveTextContent('10 unités de la projection');
+        expect(value('Contrôle d\'inclusion entre scénarios')).toHaveTextContent('désactivé');
+        expect(within(details).getByText('Sommets maximum')).toBeInTheDocument();
+        expect(within(details).queryByText('Projection')).not.toBeInTheDocument();
     });
 
     it('asks the anonymous users to log in when the authentication is enabled', () => {
