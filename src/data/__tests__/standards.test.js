@@ -23,6 +23,15 @@ describe('standards', () => {
         expect(categoryOf('cnig_SUP_INT1_2016')).toMatch(/^GPU - SUP_INT - /);
     });
 
+    test('PPR standards check the geometry complexity', () => {
+        const ppr = standards.filter((standard) => standard.category.startsWith('PPR - '));
+        expect(ppr.length).toBeGreaterThan(0);
+        ppr.forEach((standard) => {
+            expect(standard.defaultArguments['complexity-tolerance'])
+                .toBe('[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]');
+        });
+    });
+
     test('GPU standards are naturally sorted within their category', () => {
         const sup = standards.filter((standard) => standard.category.startsWith('GPU - SUP_A - '));
         const names = sup.map((standard) => standard.name);

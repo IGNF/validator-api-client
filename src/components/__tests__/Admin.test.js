@@ -20,7 +20,7 @@ const PAGE = {
     items: [
         { uid: 'abc', dataset_name: 'PLU_2026', owner: 'sub-1', owner_name: 'jdoe', status: 'finished', date_creation: '2026-10-05T10:00:00+02:00', date_finish: null, can_edit: true,
             results: [{ level: 'WARNING', file: 'a.shp', code: 'X', message: 'warning' }],
-            arguments: { model: 'https://ignf.github.io/validator-config-dgpr/config/Canalisations/files.json' } },
+            arguments: { model: 'https://ignf.github.io/validator-config-dgpr/config/DREAL_canalTMD_2025/files.json' } },
         { uid: 'def', dataset_name: 'old', owner: null, owner_name: null, status: 'archived', date_creation: '2026-01-01T10:00:00+01:00', date_finish: null, can_edit: true,
             arguments: { model: 'https://example.org/unknown/files.json' }, document_info: { documentModel: { name: 'unknown_2020' } } },
     ],
