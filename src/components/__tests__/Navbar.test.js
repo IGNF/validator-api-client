@@ -65,6 +65,23 @@ describe('Navbar', () => {
         expect(screen.queryByText('Se connecter')).not.toBeInTheDocument();
     });
 
+    it('links the help document, opened in a new tab', () => {
+        renderNavbar(AUTH_DISABLED);
+
+        for (const menu of [desktop(), mobile()]) {
+            const help = menu.getByText('Aide');
+            expect(help).toHaveAttribute('href', 'doc/validateur-aide.pdf');
+            expect(help).toHaveAttribute('target', '_blank');
+            expect(help).toHaveAttribute('rel', 'noopener noreferrer');
+        }
+    });
+
+    it('opens the other links in the same tab', () => {
+        renderNavbar(ANONYMOUS);
+
+        expect(desktop().getByText('Se connecter')).not.toHaveAttribute('target');
+    });
+
     it('highlights the current page', () => {
         renderNavbar(ANONYMOUS, '/api');
 

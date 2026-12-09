@@ -11,14 +11,16 @@ import './Navbar.css';
 const MENU = [
     { to: '/', label: 'Accueil' },
     { to: '/api', label: "Documentation de l'API" },
-    { to: '/about', label: 'A propos' }
+    { to: '/about', label: 'A propos' },
+    // guide : connexion et format des données attendu par modèle (public/doc, remplacer le fichier pour le mettre à jour)
+    { href: 'doc/validateur-aide.pdf', label: 'Aide', title: "Aide à l'utilisation du validateur (PDF)", external: true }
 ];
 
 /**
  * Liens du compte : validations / administration et connexion / déconnexion (si l'authentification est
  * activée sur l'API).
  *
- * @returns {{label: string, to?: string, href?: string, title?: string, highlight?: boolean}[]}
+ * @returns {{label: string, to?: string, href?: string, title?: string, highlight?: boolean, external?: boolean}[]}
  */
 function useAccountLinks() {
     const auth = useAuth();
@@ -40,7 +42,8 @@ function useAccountLinks() {
 function NavLink({ link, className }) {
     return link.to
         ? <Link className={className} to={link.to}>{link.label}</Link>
-        : <a className={className} href={link.href} title={link.title}>{link.label}</a>;
+        : <a className={className} href={link.href} title={link.title}
+            {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link.label}</a>;
 }
 
 /**
