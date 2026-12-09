@@ -4,7 +4,8 @@
     overflow-wrap: anywhere;
 }
 
-/* id of the feature concerned by the error (ex : SIN_1000) */
+/* attribute and id of the feature concerned by the error (ex : SIN_1000) */
+.validation-report__attribute,
 .validation-report__feature {
     white-space: normal;
     overflow-wrap: anywhere;

@@ -74,6 +74,27 @@ export function ResultLocation({ row }) {
     );
 }
 
+/**
+ * Attribut concerné par l'erreur ("--" pour les contrôles sur la base de validation sans attribut précis)
+ */
+export function attributeOf(row) {
+    if (!row.attribute || row.attribute === '--') {
+        return '';
+    }
+    return row.attribute;
+}
+
+/**
+ * Identifiant de l'objet concerné par l'erreur ("id" : numéro de ligne dans la table,
+ * ou identifiant pour les contrôles sur la base de validation)
+ */
+export function objectIdOf(row) {
+    return row.id || '';
+}
+
+// tri naturel pour les numéros de ligne ("9" avant "10")
+const compareNatural = (a, b) => String(a).localeCompare(String(b), 'fr', { numeric: true });
+
 // zip pre-validation errors (file, code, message) have no level : they are errors
 const levelOf = row => row.level || 'ERROR';
 
@@ -144,14 +165,6 @@ class ValidationReport extends React.Component {
                 grow: 3
             },
             {
-                name: 'Objet',
-                selector: row => row.featureId || '',
-                cell: row => row.featureId && <span className="validation-report__feature">{row.featureId}</span>,
-                sortable: true,
-                wrap: true,
-                grow: 1
-            },
-            {
                 name: 'Code',
                 selector: row => row.code,
                 cell: row => <ErrorCode code={row.code} />,
@@ -164,7 +177,24 @@ class ValidationReport extends React.Component {
                 selector: row => row.message,
                 sortable: true,
                 wrap: true,
-                grow: 7
+                grow: 6
+            },
+            {
+                name: 'Attribut',
+                selector: row => attributeOf(row),
+                cell: row => attributeOf(row) && <span className="validation-report__attribute">{attributeOf(row)}</span>,
+                sortable: true,
+                wrap: true,
+                grow: 2
+            },
+            {
+                name: 'ID objet',
+                selector: row => objectIdOf(row),
+                cell: row => objectIdOf(row) && <span className="validation-report__feature">{objectIdOf(row)}</span>,
+                sortable: true,
+                sortFunction: (a, b) => compareNatural(objectIdOf(a), objectIdOf(b)),
+                wrap: true,
+                grow: 2
             }
         ];
 
