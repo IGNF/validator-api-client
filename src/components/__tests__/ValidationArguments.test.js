@@ -19,7 +19,7 @@ describe('ValidationArguments', () => {
             plugins: 'DGPR',
         }} />);
 
-        expect(headings()).toEqual(['Général', 'Plugin DGPR', 'Complexité des géométries']);
+        expect(headings()).toEqual(['Général', 'Plugin DGPR', 'Complexité et taille des géométries']);
         expect(row('Plugins')).toHaveTextContent(/^PluginsDGPRplugins$/);
         expect(row('Encodage')).toHaveTextContent(/^EncodageLATIN1encoding$/);
         expect(row('Tolérance de comparaison')).toHaveTextContent('10 unités de la projection');

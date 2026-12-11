@@ -107,6 +107,64 @@ describe('ValidationForm', () => {
         expect(standards[index].defaultArguments).toEqual(defaultArguments);
     });
 
+    it('sends the arguments set with the "Paramétrer" buttons, and forgets them when the standard changes', async () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
+        uploadDataset.mockResolvedValue({ ok: true, status: 201, json: () => Promise.resolve({ uid: 'abc' }) });
+        global.fetch.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ uid: 'abc' }) });
+        renderForm();
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+
+        // default value of the PPR standard, then the Carto DI values
+        const details = screen.getByText('Paramètres du modèle').closest('details');
+        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
+        fireEvent.change(within(details).getByLabelText('Longueur minimale d\'un linéaire (m) - avertissement'), { target: { value: '5' } });
+        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - avertissement'), { target: { value: '100' } });
+        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
+        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
+
+        selectFile('ppr.zip');
+        fireEvent.submit(document.querySelector('form'));
+
+        await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
+        expect(JSON.parse(global.fetch.mock.calls[0][1].body)['min-size-tolerance']).toBe('[[-1, 5, 100], [1, 1, 25]]');
+        // the standard itself is unchanged
+        expect(standards[index].defaultArguments['min-size-tolerance']).toBe('[[-1, -1, -1], [1, 1, 25]]');
+    });
+
+    it('forgets the arguments set by the user when the standard changes', () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
+        const other = standards.findIndex((standard) => standard.plugins === 'DGPR');
+        renderForm();
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        const details = screen.getByText('Paramètres du modèle').closest('details');
+        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
+        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - erreur'), { target: { value: '50' } });
+        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
+        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
+
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(other) } });
+
+        expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
+        expect(within(details).getByText('non défini : aucun contrôle')).toBeInTheDocument();
+    });
+
+    it('restores the default value of the standard', () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
+        renderForm();
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        const details = screen.getByText('Paramètres du modèle').closest('details');
+
+        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
+        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - erreur'), { target: { value: '50' } });
+        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
+        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
+
+        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
+        fireEvent.click(within(details).getByRole('button', { name: 'Rétablir la valeur par défaut' }));
+
+        expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
+    });
+
     it('displays the model and the arguments of the selected standard', () => {
         const index = standards.findIndex((standard) => standard.plugins === 'DGPR');
         renderForm();

@@ -32,6 +32,14 @@ describe('standards', () => {
         });
     });
 
+    test('PPR standards reject the micro-geometries', () => {
+        const ppr = standards.filter((standard) => standard.category.startsWith('PPR - '));
+        expect(ppr.length).toBeGreaterThan(0);
+        ppr.forEach((standard) => {
+            expect(standard.defaultArguments['min-size-tolerance']).toBe('[[-1, -1, -1], [1, 1, 25]]');
+        });
+    });
+
     test('GPU standards use the arguments of gpu-site', () => {
         const gpu = standards.filter((standard) => standard.category.startsWith('GPU - '));
         expect(gpu.length).toBeGreaterThan(0);

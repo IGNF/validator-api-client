@@ -114,3 +114,66 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
+
+/* blocks of thresholds (complexity, minimal size) */
+.validation-arguments .validation-arguments__thresholds + .validation-arguments__thresholds,
+.validation-arguments .validation-arguments__thresholds + .validation-arguments__table {
+    margin-top: 1.2rem;
+}
+
+.validation-arguments .validation-arguments__thresholds-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+}
+
+.validation-arguments .validation-arguments__undefined {
+    margin: .3rem 0 0;
+}
+
+/* "Paramétrer" buttons and editors */
+.validation-arguments .validation-arguments__edit {
+    margin-right: 1rem;
+}
+
+.validation-arguments .validation-arguments__modified {
+    color: var(--primary, #3993f3);
+}
+
+.validation-arguments .argument-editor {
+    margin: .5rem 0 .5rem;
+    padding: 1rem 1.2rem;
+    background-color: #fff;
+    border: 1px solid #dfe3e8;
+    border-radius: 4px;
+}
+
+.validation-arguments .argument-editor__actions {
+    display: flex;
+    gap: .8rem;
+    margin-top: 1rem;
+}
+
+.validation-arguments .argument-editor__error {
+    margin: 1rem 0 0;
+}
+
+.validation-arguments .argument-editor__thresholds {
+    width: 100%;
+    margin: 0;
+    background-color: transparent;
+}
+
+.validation-arguments .argument-editor__thresholds th,
+.validation-arguments .argument-editor__thresholds td {
+    padding: .3rem 1rem .3rem 0;
+    font-weight: normal;
+    background-color: transparent;
+    border: 0;
+}
+
+.validation-arguments .argument-editor__thresholds thead th {
+    font-size: 1.2rem;
+    color: #6c757d;
+}

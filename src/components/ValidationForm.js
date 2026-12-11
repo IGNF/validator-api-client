@@ -10,6 +10,7 @@ import readJsonResponse from '../api/readJsonResponse';
 import uploadDataset from '../api/uploadDataset';
 import { formatSize, getFileSizeError, getFilenameError } from '../data/datasetName';
 import standards from '../data/standards';
+import { OPTIONAL_ARGUMENTS } from '../data/validationArguments';
 
 import projections from '../data/projection.json';
 
@@ -45,6 +46,18 @@ export function standardArguments(standard) {
 }
 
 /**
+ * Arguments sent to the API : those of the standard, overridden by the values set by the user
+ * (see the "Paramétrer" buttons).
+ *
+ * @param {Object} standard
+ * @param {Object} overrides values set by the user, by argument name
+ * @returns {Object}
+ */
+export function validationArguments(standard, overrides) {
+    return Object.assign(standardArguments(standard), overrides);
+}
+
+/**
  * Error message if the file can't be accepted by the API (name or size), null otherwise.
  *
  * @param {File} file
@@ -67,6 +80,8 @@ class ValidationForm extends React.Component {
             file: null,
             srs: "EPSG:2154",
             standardIndex: 0,
+            // arguments set by the user for the selected standard, by name
+            overrides: {},
             uid: null,
             error: null,
             patience: false,
@@ -80,6 +95,8 @@ class ValidationForm extends React.Component {
         this.onChangeFile = this.onChangeFile.bind(this);
         this.onChangeStandard = this.onChangeStandard.bind(this);
         this.onChangeSrs = this.onChangeSrs.bind(this);
+        this.onChangeArgument = this.onChangeArgument.bind(this);
+        this.onResetArgument = this.onResetArgument.bind(this);
     }
 
 
@@ -138,8 +155,28 @@ class ValidationForm extends React.Component {
     }
 
     onChangeStandard(event) {
+        // the values set by the user are those of the previous standard
         this.setState({
-            standardIndex: event.target.value
+            standardIndex: event.target.value,
+            overrides: {}
+        });
+    }
+
+    onChangeArgument(name, value) {
+        this.setState((state) => {
+            const { [name]: removed, ...overrides } = state.overrides;
+            // a value equal to the default one of the standard is not an override
+            if (value === standardArguments(standards[state.standardIndex])[name]) {
+                return { overrides };
+            }
+            return { overrides: { ...overrides, [name]: value } };
+        });
+    }
+
+    onResetArgument(name) {
+        this.setState((state) => {
+            const { [name]: removed, ...overrides } = state.overrides;
+            return { overrides };
         });
     }
 
@@ -197,7 +234,7 @@ class ValidationForm extends React.Component {
         const url = `${config.validatorApiUrl}/validations/${uid}`;
 
         const standard = standards[this.state.standardIndex];
-        const args = Object.assign(standardArguments(standard), {
+        const args = Object.assign(validationArguments(standard, this.state.overrides), {
             srs: this.state.srs
         });
 
@@ -217,7 +254,13 @@ class ValidationForm extends React.Component {
         return (
             <details>
                 <summary>Paramètres du modèle</summary>
-                <ValidationArguments args={standardArguments(standards[this.state.standardIndex])} />
+                <ValidationArguments
+                    args={validationArguments(standards[this.state.standardIndex], this.state.overrides)}
+                    onChange={this.onChangeArgument}
+                    onReset={this.onResetArgument}
+                    modified={Object.keys(this.state.overrides)}
+                    optional={OPTIONAL_ARGUMENTS}
+                />
             </details>
         );
     }

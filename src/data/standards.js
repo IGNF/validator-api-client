@@ -22,7 +22,11 @@ planPreventionRisqueStandards.forEach(function (standard) {
         // vertices 50 000 / 200 000, parts 500 / 1 000, rings 500 / 1 000,
         // density 1 point every 10 m / 10 points every 10 m (0.1 / 1 point per m),
         // density checked from 50 000 vertices per ring, as gpu-site
-        'complexity-tolerance': '[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]'
+        'complexity-tolerance': '[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]',
+        // minimal size of the geometries of the CNIG PPR standard (validator-cli.jar >= 4.7.5) :
+        // rejection under 1 m (perimeter of a polygon, length of a line) and 25 m² (area of a polygon),
+        // no warning threshold
+        'min-size-tolerance': '[[-1, -1, -1], [1, 1, 25]]'
     };
 });
 
