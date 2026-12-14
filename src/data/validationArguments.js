@@ -37,7 +37,9 @@ const ARGUMENTS = {
     'plugins': {
         group: 'general',
         label: 'Plugins',
-        description: 'Plugins du validateur chargés pour les contrôles propres au standard.'
+        description: 'Plugins du validateur chargés pour les contrôles propres au standard. « Aucun plugin » ne charge que les contrôles du cœur, même si le modèle déclare un plugin par défaut (validator-cli.jar >= 4.7.5).',
+        format: (value) => (value === 'NONE' ? 'Aucun plugin' : value),
+        editor: { type: 'select', options: ['CNIG', 'DGPR', 'PCRS', { value: 'NONE', label: 'Aucun plugin' }] }
     },
     'encoding': {
         group: 'general',

@@ -29,7 +29,18 @@ describe('ArgumentEditor (via the "Paramétrer" buttons)', () => {
         expect(screen.getByRole('button', { name: 'Paramétrer Seuils de complexité' })).toBeInTheDocument();
         expect(screen.getAllByText('non défini : aucun contrôle')).toHaveLength(2);
         // no button for the arguments that can not be changed
-        expect(screen.queryByRole('button', { name: /Plugins/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Modèle/ })).not.toBeInTheDocument();
+    });
+
+    it('sets "no plugin" to override the default plugin of the model', () => {
+        const { onChange } = renderArguments({ plugins: 'CNIG' });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Paramétrer Plugins' }));
+        expect(screen.getByRole('option', { name: 'Aucun plugin' })).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText('Plugins'), { target: { value: 'NONE' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
+
+        expect(onChange).toHaveBeenCalledWith('plugins', 'NONE');
     });
 
     it('edits the minimal size thresholds', () => {

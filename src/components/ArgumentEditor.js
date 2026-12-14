@@ -7,6 +7,9 @@ import { THRESHOLD_OPTIONS, checkThresholds, formatThresholds, parseThresholds, 
  */
 const unchecked = (name) => [0, 1].map(() => THRESHOLD_OPTIONS[name].thresholds.map(() => '-1'));
 
+// A select option is a value, or { value, label } when the label differs from the value
+const selectOption = (option) => (typeof option === 'string' ? { value: option, label: option } : option);
+
 function ThresholdsEditor({ name, value, onDraft }) {
     const { thresholds } = THRESHOLD_OPTIONS[name];
     const [texts, setTexts] = useState(() => (parseThresholds(name, value) || unchecked(name))
@@ -117,9 +120,9 @@ function ArgumentEditor({ name, value, argument, modified, onApply, onReset, onC
         );
     } else if (editor.type === 'select') {
         input = (
-            <select className="form-control" aria-label={argument.label} value={current === undefined ? editor.options[0] : current}
+            <select className="form-control" aria-label={argument.label} value={current === undefined ? selectOption(editor.options[0]).value : current}
                 onChange={(event) => setValue(event.target.value)}>
-                {editor.options.map((option) => <option key={option} value={option}>{option}</option>)}
+                {editor.options.map(selectOption).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
         );
     } else if (editor.type === 'number') {
