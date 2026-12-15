@@ -1,0 +1,950 @@
+{
+  "validator-config-ppr": [
+    {
+      "dir": "cnig_PPR_2023",
+      "name": "cnig_PPR_2023"
+    },
+    {
+      "dir": "cnig_PPR_v1.0_geopackage",
+      "name": "cnig_PPR_v1.0 GeoPackage",
+      "title": "Geostandard Risques PPR v1.0 Format GeoPackage",
+      "description": "Validation du Standard CNIG PPR v1.0 livraison au format GeoPackage : https://cnig.gouv.fr/IMG/pdf/geostandards-risques-ppr-v1_0.pdf"
+    },
+    {
+      "dir": "cnig_PPR_v1.0_shapefile",
+      "name": "cnig_PPR_v1.0_shapefile",
+      "title": "Geostandard Risques PPR v1.0 format Shapefile",
+      "description": "Validation du Standard CNIG PPR v1.0 pour les livraisons au format Shapefile : https://cnig.gouv.fr/IMG/pdf/geostandards-risques-ppr-v1_0.pdf"
+    }
+  ],
+  "validator-config-dgpr": [
+    {
+      "dir": "DREAL_canalTMD_2025",
+      "name": "DREAL_canalTMD_2025",
+      "title": "DREAL_canalTMD_2025",
+      "description": "Canalisations de Matières Dangereuses"
+    },
+    {
+      "dir": "covadis_di_2018",
+      "name": "covadis_di_2018",
+      "title": "covadis_di_2018"
+    },
+    {
+      "dir": "directive_inondation_2019",
+      "name": "directive_inondation_2019",
+      "title": "Directive inondation 2019"
+    }
+  ],
+  "validator-config-pcrs": [
+    {
+      "dir": "CNIG_PCRS_v2.0",
+      "name": "CNIG_PCRS_v2.0",
+      "title": "PCRS version 2.0 -21 septembre 2017",
+      "description": "Modèle pour valider une archive PCRS v2.0 avec un fichier GML et une fiche de métadonnées XML optionnelle"
+    }
+  ],
+  "validator-config-naviforest": [
+    {
+      "dir": "cnig_SNDD_2019",
+      "name": "cnig_SNDD_2019",
+      "title": "cnig_SNDD_2019",
+      "description": "Standard National de données dessertes pour le transport de bois"
+    }
+  ],
+  "validator-config-gpu": [
+    {
+      "dir": "GPU_MEC_2025",
+      "name": "GPU_MEC_2025",
+      "title": "GPU_MEC_2025",
+      "description": "Modèle GPU MEC v2025"
+    },
+    {
+      "dir": "cnig_CC_2013",
+      "name": "cnig_CC_2013",
+      "title": "cnig_CC_2013",
+      "description": "maillage_CC_datappro(_part)"
+    },
+    {
+      "dir": "cnig_CC_2014",
+      "name": "cnig_CC_2014",
+      "title": "cnig_CC_2014",
+      "description": "maillage_CC_datappro(_part)"
+    },
+    {
+      "dir": "cnig_CC_2017",
+      "name": "cnig_CC_2017",
+      "title": "cnig_CC_2017",
+      "description": "maillage_CC_datappro(_part)"
+    },
+    {
+      "dir": "cnig_CC_2022",
+      "name": "cnig_CC_2022",
+      "title": "cnig_CC_2022",
+      "description": "Standard CNIG CC v2022"
+    },
+    {
+      "dir": "cnig_CC_2024",
+      "name": "cnig_CC_2024",
+      "title": "cnig_CC_2024 v2025",
+      "description": "Standard CNIG CC v2024"
+    },
+    {
+      "dir": "cnig_PLU_2013",
+      "name": "cnig_PLU_2013",
+      "title": "cnig_PLU_2013",
+      "description": "maillage_PLU_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PLU_2014",
+      "name": "cnig_PLU_2014",
+      "title": "cnig_PLU_2014",
+      "description": "maillage_PLU_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PLU_2017",
+      "name": "cnig_PLU_2017",
+      "title": "cnig_PLU_2017",
+      "description": "maillage_PLU_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PLU_2022",
+      "name": "cnig_PLU_2022",
+      "title": "cnig_PLU_2022",
+      "description": "Standard CNIG PLU v2022"
+    },
+    {
+      "dir": "cnig_PLU_2024",
+      "name": "cnig_PLU_2024",
+      "title": "cnig_PLU_2024 v2025",
+      "description": "Standard CNIG PLU v2024"
+    },
+    {
+      "dir": "cnig_PLUi_2014",
+      "name": "cnig_PLUi_2014",
+      "title": "cnig_PLUi_2014",
+      "description": "maillage_PLUi_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PLUi_2017",
+      "name": "cnig_PLUi_2017",
+      "title": "cnig_PLUi_2017",
+      "description": "maillage_PLUi_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PLUi_2022",
+      "name": "cnig_PLUi_2022",
+      "title": "cnig_PLUi_2022",
+      "description": "Standard CNIG PLUi v2022"
+    },
+    {
+      "dir": "cnig_PLUi_2024",
+      "name": "cnig_PLUi_2024",
+      "title": "cnig_PLUi_2024 v2025",
+      "description": "Standard CNIG PLUi v2024"
+    },
+    {
+      "dir": "cnig_POS_2013",
+      "name": "cnig_POS_2013",
+      "title": "cnig_POS_2013",
+      "description": "maillage_POS_datappro(_part)"
+    },
+    {
+      "dir": "cnig_POS_2014",
+      "name": "cnig_POS_2014",
+      "title": "cnig_POS_2014",
+      "description": "maillage_POS_datappro(_part)"
+    },
+    {
+      "dir": "cnig_POS_2017",
+      "name": "cnig_POS_2017",
+      "title": "cnig_POS_2017",
+      "description": "maillage_POS_datappro(_part)"
+    },
+    {
+      "dir": "cnig_POS_2022",
+      "name": "cnig_POS_2022",
+      "title": "cnig_POS_2022",
+      "description": "Standard CNIG POS v2022"
+    },
+    {
+      "dir": "cnig_POS_2024",
+      "name": "cnig_POS_2024",
+      "title": "cnig_POS_2024 v2025",
+      "description": "Standard CNIG POS v2024"
+    },
+    {
+      "dir": "cnig_PSMV_2014",
+      "name": "cnig_PSMV_2014",
+      "title": "cnig_PSMV_2014",
+      "description": "maillage_PSMV_datappro"
+    },
+    {
+      "dir": "cnig_PSMV_2017",
+      "name": "cnig_PSMV_2017",
+      "title": "cnig_PSMV_2017",
+      "description": "maillage_PSMV_datappro(_part)"
+    },
+    {
+      "dir": "cnig_PSMV_2019",
+      "name": "cnig_PSMV_2019",
+      "title": "cnig_PSMV_2019",
+      "description": "Standard CNIG PSMV v2019"
+    },
+    {
+      "dir": "cnig_PSMV_2022",
+      "name": "cnig_PSMV_2022",
+      "title": "cnig_PSMV_2022 v2025",
+      "description": "Standard CNIG PSMV v2022"
+    },
+    {
+      "dir": "cnig_SCoT_2018",
+      "name": "cnig_SCoT_2018",
+      "title": "cnig_SCoT_2018",
+      "description": "maillage_SCoT_datappro(_part)"
+    },
+    {
+      "dir": "cnig_SCoT_2021",
+      "name": "cnig_SCoT_2021",
+      "title": "cnig_SCoT_2021",
+      "description": "Standard CNIG SCoT v2021"
+    },
+    {
+      "dir": "cnig_SCoT_2024",
+      "name": "cnig_SCoT_2024",
+      "title": "cnig_SCoT_2024",
+      "description": "Standard CNIG SCoT v2024"
+    },
+    {
+      "dir": "cnig_SUP_A10_2016",
+      "name": "cnig_SUP_A10_2016",
+      "title": "cnig_SUP_A10_2016",
+      "description": "idgest_A10_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A1_2013",
+      "name": "cnig_SUP_A1_2013",
+      "title": "cnig_SUP_A1_2013",
+      "description": "idgest_A1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A1_2016",
+      "name": "cnig_SUP_A1_2016",
+      "title": "cnig_SUP_A1_2016",
+      "description": "idgest_A1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A2_2013",
+      "name": "cnig_SUP_A2_2013",
+      "title": "cnig_SUP_A2_2013",
+      "description": "idgest_A2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A2_2016",
+      "name": "cnig_SUP_A2_2016",
+      "title": "cnig_SUP_A2_2016",
+      "description": "idgest_A2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A3_2013",
+      "name": "cnig_SUP_A3_2013",
+      "title": "cnig_SUP_A3_2013",
+      "description": "idgest_A3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A3_2016",
+      "name": "cnig_SUP_A3_2016",
+      "title": "cnig_SUP_A3_2016",
+      "description": "idgest_A3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A4_2013",
+      "name": "cnig_SUP_A4_2013",
+      "title": "cnig_SUP_A4_2013",
+      "description": "idgest_A4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A4_2016",
+      "name": "cnig_SUP_A4_2016",
+      "title": "cnig_SUP_A4_2016",
+      "description": "idgest_A4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A5_2013",
+      "name": "cnig_SUP_A5_2013",
+      "title": "cnig_SUP_A5_2013",
+      "description": "idgest_A5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A5_2016",
+      "name": "cnig_SUP_A5_2016",
+      "title": "cnig_SUP_A5_2016",
+      "description": "idgest_A5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A6_2013",
+      "name": "cnig_SUP_A6_2013",
+      "title": "cnig_SUP_A6_2013",
+      "description": "idgest_A6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A6_2016",
+      "name": "cnig_SUP_A6_2016",
+      "title": "cnig_SUP_A6_2016",
+      "description": "idgest_A6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A7_2013",
+      "name": "cnig_SUP_A7_2013",
+      "title": "cnig_SUP_A7_2013",
+      "description": "idgest_A7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A7_2016",
+      "name": "cnig_SUP_A7_2016",
+      "title": "cnig_SUP_A7_2016",
+      "description": "idgest_A7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A8_2013",
+      "name": "cnig_SUP_A8_2013",
+      "title": "cnig_SUP_A8_2013",
+      "description": "idgest_A8_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A8_2016",
+      "name": "cnig_SUP_A8_2016",
+      "title": "cnig_SUP_A8_2016",
+      "description": "idgest_A8_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A9_2013",
+      "name": "cnig_SUP_A9_2013",
+      "title": "cnig_SUP_A9_2013",
+      "description": "idgest_A9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_A9_2016",
+      "name": "cnig_SUP_A9_2016",
+      "title": "cnig_SUP_A9_2016",
+      "description": "idgest_A9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC1_2013",
+      "name": "cnig_SUP_AC1_2013",
+      "title": "cnig_SUP_AC1_2013",
+      "description": "idgest_AC1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC1_2016",
+      "name": "cnig_SUP_AC1_2016",
+      "title": "cnig_SUP_AC1_2016",
+      "description": "idgest_AC1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC2_2013",
+      "name": "cnig_SUP_AC2_2013",
+      "title": "cnig_SUP_AC2_2013",
+      "description": "idgest_AC2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC2_2016",
+      "name": "cnig_SUP_AC2_2016",
+      "title": "cnig_SUP_AC2_2016",
+      "description": "idgest_AC2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC3_2013",
+      "name": "cnig_SUP_AC3_2013",
+      "title": "cnig_SUP_AC3_2013",
+      "description": "idgest_AC3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC3_2016",
+      "name": "cnig_SUP_AC3_2016",
+      "title": "cnig_SUP_AC3_2016",
+      "description": "idgest_AC3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC4_2013",
+      "name": "cnig_SUP_AC4_2013",
+      "title": "cnig_SUP_AC4_2013",
+      "description": "idgest_AC4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC4_2016",
+      "name": "cnig_SUP_AC4_2016",
+      "title": "cnig_SUP_AC4_2016",
+      "description": "idgest_AC4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AC4bis_2016",
+      "name": "cnig_SUP_AC4bis_2016",
+      "title": "cnig_SUP_AC4bis_2016",
+      "description": "idgest_AC4bis_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR1_2013",
+      "name": "cnig_SUP_AR1_2013",
+      "title": "cnig_SUP_AR1_2013",
+      "description": "idgest_AR1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR1_2016",
+      "name": "cnig_SUP_AR1_2016",
+      "title": "cnig_SUP_AR1_2016",
+      "description": "idgest_AR1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR2_2013",
+      "name": "cnig_SUP_AR2_2013",
+      "title": "cnig_SUP_AR2_2013",
+      "description": "idgest_AR2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR2_2016",
+      "name": "cnig_SUP_AR2_2016",
+      "title": "cnig_SUP_AR2_2016",
+      "description": "idgest_AR2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR3_2013",
+      "name": "cnig_SUP_AR3_2013",
+      "title": "cnig_SUP_AR3_2013",
+      "description": "idgest_AR3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR3_2016",
+      "name": "cnig_SUP_AR3_2016",
+      "title": "cnig_SUP_AR3_2016",
+      "description": "idgest_AR3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR4_2013",
+      "name": "cnig_SUP_AR4_2013",
+      "title": "cnig_SUP_AR4_2013",
+      "description": "idgest_AR4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR4_2016",
+      "name": "cnig_SUP_AR4_2016",
+      "title": "cnig_SUP_AR4_2016",
+      "description": "idgest_AR4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR5_2013",
+      "name": "cnig_SUP_AR5_2013",
+      "title": "cnig_SUP_AR5_2013",
+      "description": "idgest_AR5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR5_2016",
+      "name": "cnig_SUP_AR5_2016",
+      "title": "cnig_SUP_AR5_2016",
+      "description": "idgest_AR5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR6_2013",
+      "name": "cnig_SUP_AR6_2013",
+      "title": "cnig_SUP_AR6_2013",
+      "description": "idgest_AR6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AR6_2016",
+      "name": "cnig_SUP_AR6_2016",
+      "title": "cnig_SUP_AR6_2016",
+      "description": "idgest_AR6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AS1_2013",
+      "name": "cnig_SUP_AS1_2013",
+      "title": "cnig_SUP_AS1_2013",
+      "description": "idgest_AS1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AS1_2016",
+      "name": "cnig_SUP_AS1_2016",
+      "title": "cnig_SUP_AS1_2016",
+      "description": "idgest_AS1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AS2_2013",
+      "name": "cnig_SUP_AS2_2013",
+      "title": "cnig_SUP_AS2_2013",
+      "description": "idgest_AS2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_AS2_2016",
+      "name": "cnig_SUP_AS2_2016",
+      "title": "cnig_SUP_AS2_2016",
+      "description": "idgest_AS2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL10_2013",
+      "name": "cnig_SUP_EL10_2013",
+      "title": "cnig_SUP_EL10_2013",
+      "description": "idgest_EL10_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL10_2016",
+      "name": "cnig_SUP_EL10_2016",
+      "title": "cnig_SUP_EL10_2016",
+      "description": "idgest_EL10_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL11_2013",
+      "name": "cnig_SUP_EL11_2013",
+      "title": "cnig_SUP_EL11_2013",
+      "description": "idgest_EL11_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL11_2016",
+      "name": "cnig_SUP_EL11_2016",
+      "title": "cnig_SUP_EL11_2016",
+      "description": "idgest_EL11_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL2bis_2013",
+      "name": "cnig_SUP_EL2bis_2013",
+      "title": "cnig_SUP_EL2bis_2013",
+      "description": "idgest_EL2bis_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL2bis_2016",
+      "name": "cnig_SUP_EL2bis_2016",
+      "title": "cnig_SUP_EL2bis_2016",
+      "description": "idgest_EL2bis_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL3_2013",
+      "name": "cnig_SUP_EL3_2013",
+      "title": "cnig_SUP_EL3_2013",
+      "description": "idgest_EL3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL3_2016",
+      "name": "cnig_SUP_EL3_2016",
+      "title": "cnig_SUP_EL3_2016",
+      "description": "idgest_EL3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL4_2013",
+      "name": "cnig_SUP_EL4_2013",
+      "title": "cnig_SUP_EL4_2013",
+      "description": "idgest_EL4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL4_2016",
+      "name": "cnig_SUP_EL4_2016",
+      "title": "cnig_SUP_EL4_2016",
+      "description": "idgest_EL4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL5_2013",
+      "name": "cnig_SUP_EL5_2013",
+      "title": "cnig_SUP_EL5_2013",
+      "description": "idgest_EL5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL5_2016",
+      "name": "cnig_SUP_EL5_2016",
+      "title": "cnig_SUP_EL5_2016",
+      "description": "idgest_EL5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL6_2013",
+      "name": "cnig_SUP_EL6_2013",
+      "title": "cnig_SUP_EL6_2013",
+      "description": "idgest_EL6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL6_2016",
+      "name": "cnig_SUP_EL6_2016",
+      "title": "cnig_SUP_EL6_2016",
+      "description": "idgest_EL6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL7_2013",
+      "name": "cnig_SUP_EL7_2013",
+      "title": "cnig_SUP_EL7_2013",
+      "description": "idgest_EL7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL7_2016",
+      "name": "cnig_SUP_EL7_2016",
+      "title": "cnig_SUP_EL7_2016",
+      "description": "idgest_EL7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL8_2013",
+      "name": "cnig_SUP_EL8_2013",
+      "title": "cnig_SUP_EL8_2013",
+      "description": "idgest_EL8_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL8_2016",
+      "name": "cnig_SUP_EL8_2016",
+      "title": "cnig_SUP_EL8_2016",
+      "description": "idgest_EL8_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL9_2013",
+      "name": "cnig_SUP_EL9_2013",
+      "title": "cnig_SUP_EL9_2013",
+      "description": "idgest_EL9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_EL9_2016",
+      "name": "cnig_SUP_EL9_2016",
+      "title": "cnig_SUP_EL9_2016",
+      "description": "idgest_EL9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I10_2016",
+      "name": "cnig_SUP_I10_2016",
+      "title": "cnig_SUP_I10_2016",
+      "description": "Standard CNIG SUP v2016"
+    },
+    {
+      "dir": "cnig_SUP_I1_2013",
+      "name": "cnig_SUP_I1_2013",
+      "title": "cnig_SUP_I1_2013",
+      "description": "idgest_I1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I1_2016",
+      "name": "cnig_SUP_I1_2016",
+      "title": "cnig_SUP_I1_2016",
+      "description": "idgest_I1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I2_2013",
+      "name": "cnig_SUP_I2_2013",
+      "title": "cnig_SUP_I2_2013",
+      "description": "idgest_I2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I2_2016",
+      "name": "cnig_SUP_I2_2016",
+      "title": "cnig_SUP_I2_2016",
+      "description": "idgest_I2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I3_2013",
+      "name": "cnig_SUP_I3_2013",
+      "title": "cnig_SUP_I3_2013",
+      "description": "idgest_I3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I3_2016",
+      "name": "cnig_SUP_I3_2016",
+      "title": "cnig_SUP_I3_2016",
+      "description": "idgest_I3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I4_2013",
+      "name": "cnig_SUP_I4_2013",
+      "title": "cnig_SUP_I4_2013",
+      "description": "idgest_I4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I4_2016",
+      "name": "cnig_SUP_I4_2016",
+      "title": "cnig_SUP_I4_2016",
+      "description": "idgest_I4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I5_2013",
+      "name": "cnig_SUP_I5_2013",
+      "title": "cnig_SUP_I5_2013",
+      "description": "idgest_I5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I5_2016",
+      "name": "cnig_SUP_I5_2016",
+      "title": "cnig_SUP_I5_2016",
+      "description": "idgest_I5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I6_2013",
+      "name": "cnig_SUP_I6_2013",
+      "title": "cnig_SUP_I6_2013",
+      "description": "idgest_I6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I6_2016",
+      "name": "cnig_SUP_I6_2016",
+      "title": "cnig_SUP_I6_2016",
+      "description": "idgest_I6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I7_2013",
+      "name": "cnig_SUP_I7_2013",
+      "title": "cnig_SUP_I7_2013",
+      "description": "idgest_I7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I7_2016",
+      "name": "cnig_SUP_I7_2016",
+      "title": "cnig_SUP_I7_2016",
+      "description": "idgest_I7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I9_2013",
+      "name": "cnig_SUP_I9_2013",
+      "title": "cnig_SUP_I9_2013",
+      "description": "idgest_I9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_I9_2016",
+      "name": "cnig_SUP_I9_2016",
+      "title": "cnig_SUP_I9_2016",
+      "description": "idgest_I9_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_INT1_2013",
+      "name": "cnig_SUP_INT1_2013",
+      "title": "cnig_SUP_INT1_2013",
+      "description": "idgest_INT1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_INT1_2016",
+      "name": "cnig_SUP_INT1_2016",
+      "title": "cnig_SUP_INT1_2016",
+      "description": "idgest_INT1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_JS1_2013",
+      "name": "cnig_SUP_JS1_2013",
+      "title": "cnig_SUP_JS1_2013",
+      "description": "idgest_JS1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_JS1_2016",
+      "name": "cnig_SUP_JS1_2016",
+      "title": "cnig_SUP_JS1_2016",
+      "description": "idgest_JS1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM1_2013",
+      "name": "cnig_SUP_PM1_2013",
+      "title": "cnig_SUP_PM1_2013",
+      "description": "idgest_PM1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM1_2016",
+      "name": "cnig_SUP_PM1_2016",
+      "title": "cnig_SUP_PM1_2016",
+      "description": "idgest_PM1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM1bis_2013",
+      "name": "cnig_SUP_PM1bis_2013",
+      "title": "cnig_SUP_PM1bis_2013",
+      "description": "idgest_PM1bis_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM1bis_2016",
+      "name": "cnig_SUP_PM1bis_2016",
+      "title": "cnig_SUP_PM1bis_2016",
+      "description": "idgest_PM1bis_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM2_2013",
+      "name": "cnig_SUP_PM2_2013",
+      "title": "cnig_SUP_PM2_2013",
+      "description": "idgest_PM2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM2_2016",
+      "name": "cnig_SUP_PM2_2016",
+      "title": "cnig_SUP_PM2_2016",
+      "description": "idgest_PM2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM3_2013",
+      "name": "cnig_SUP_PM3_2013",
+      "title": "cnig_SUP_PM3_2013",
+      "description": "idgest_PM3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM3_2016",
+      "name": "cnig_SUP_PM3_2016",
+      "title": "cnig_SUP_PM3_2016",
+      "description": "idgest_PM3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM4_2013",
+      "name": "cnig_SUP_PM4_2013",
+      "title": "cnig_SUP_PM4_2013",
+      "description": "idgest_PM4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM4_2016",
+      "name": "cnig_SUP_PM4_2016",
+      "title": "cnig_SUP_PM4_2016",
+      "description": "idgest_PM4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM5_2013",
+      "name": "cnig_SUP_PM5_2013",
+      "title": "cnig_SUP_PM5_2013",
+      "description": "idgest_PM5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM5_2016",
+      "name": "cnig_SUP_PM5_2016",
+      "title": "cnig_SUP_PM5_2016",
+      "description": "idgest_PM5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM6_2016",
+      "name": "cnig_SUP_PM6_2016",
+      "title": "cnig_SUP_PM6_2016",
+      "description": "idgest_PM6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PM7_2016",
+      "name": "cnig_SUP_PM7_2016",
+      "title": "cnig_SUP_PM7_2016",
+      "description": "Standard CNIG SUP v2016"
+    },
+    {
+      "dir": "cnig_SUP_PM8_2016",
+      "name": "cnig_SUP_PM8_2016",
+      "title": "cnig_SUP_PM8_2016",
+      "description": "Standard CNIG SUP v2016"
+    },
+    {
+      "dir": "cnig_SUP_PT1_2013",
+      "name": "cnig_SUP_PT1_2013",
+      "title": "cnig_SUP_PT1_2013",
+      "description": "idgest_PT1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PT1_2016",
+      "name": "cnig_SUP_PT1_2016",
+      "title": "cnig_SUP_PT1_2016",
+      "description": "idgest_PT1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PT2_2013",
+      "name": "cnig_SUP_PT2_2013",
+      "title": "cnig_SUP_PT2_2013",
+      "description": "idgest_PT2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PT2_2016",
+      "name": "cnig_SUP_PT2_2016",
+      "title": "cnig_SUP_PT2_2016",
+      "description": "idgest_PT2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PT3_2013",
+      "name": "cnig_SUP_PT3_2013",
+      "title": "cnig_SUP_PT3_2013",
+      "description": "idgest_PT3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_PT3_2016",
+      "name": "cnig_SUP_PT3_2016",
+      "title": "cnig_SUP_PT3_2016",
+      "description": "idgest_PT3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T1_2013",
+      "name": "cnig_SUP_T1_2013",
+      "title": "cnig_SUP_T1_2013",
+      "description": "idgest_T1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T1_2016",
+      "name": "cnig_SUP_T1_2016",
+      "title": "cnig_SUP_T1_2016",
+      "description": "idgest_T1_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T2_2013",
+      "name": "cnig_SUP_T2_2013",
+      "title": "cnig_SUP_T2_2013",
+      "description": "idgest_T2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T2_2016",
+      "name": "cnig_SUP_T2_2016",
+      "title": "cnig_SUP_T2_2016",
+      "description": "idgest_T2_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T3_2013",
+      "name": "cnig_SUP_T3_2013",
+      "title": "cnig_SUP_T3_2013",
+      "description": "idgest_T3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T3_2016",
+      "name": "cnig_SUP_T3_2016",
+      "title": "cnig_SUP_T3_2016",
+      "description": "idgest_T3_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T4_2013",
+      "name": "cnig_SUP_T4_2013",
+      "title": "cnig_SUP_T4_2013",
+      "description": "idgest_T4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T4_2016",
+      "name": "cnig_SUP_T4_2016",
+      "title": "cnig_SUP_T4_2016",
+      "description": "idgest_T4_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T5_2013",
+      "name": "cnig_SUP_T5_2013",
+      "title": "cnig_SUP_T5_2013",
+      "description": "idgest_T5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T5_2016",
+      "name": "cnig_SUP_T5_2016",
+      "title": "cnig_SUP_T5_2016",
+      "description": "idgest_T5_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T5bis_2016",
+      "name": "cnig_SUP_T5bis_2016",
+      "title": "cnig_SUP_T5bis_2016",
+      "description": "Standard CNIG SUP v2016"
+    },
+    {
+      "dir": "cnig_SUP_T6_2013",
+      "name": "cnig_SUP_T6_2013",
+      "title": "cnig_SUP_T6_2013",
+      "description": "idgest_T6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T6_2016",
+      "name": "cnig_SUP_T6_2016",
+      "title": "cnig_SUP_T6_2016",
+      "description": "idgest_T6_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T7_2013",
+      "name": "cnig_SUP_T7_2013",
+      "title": "cnig_SUP_T7_2013",
+      "description": "idgest_T7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T7_2016",
+      "name": "cnig_SUP_T7_2016",
+      "title": "cnig_SUP_T7_2016",
+      "description": "idgest_T7_ddd_yyyymmdd"
+    },
+    {
+      "dir": "cnig_SUP_T9_2016",
+      "name": "cnig_SUP_T9_2016",
+      "title": "cnig_SUP_T9_2016",
+      "description": "idgest_T9_ddd_yyyymmdd"
+    }
+  ]
+}

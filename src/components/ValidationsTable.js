@@ -4,7 +4,7 @@ import DataTable from 'react-data-table-component';
 
 import deleteValidationById from '../api/deleteValidationById';
 import listValidations from '../api/listValidations';
-import standards from '../data/standards';
+import { loadStandards } from '../data/standards';
 import { modelSource } from '../data/modelSource';
 
 import StatusBadge from './StatusBadge';
@@ -35,7 +35,7 @@ function ownerLabel(row) {
 /**
  * Nom du modèle : celui lu par le validateur, sinon celui de la liste des standards, sinon celui de l'URL.
  */
-function modelLabel(row) {
+function modelLabel(row, standards) {
     const model = row.arguments && row.arguments.model;
     if (!model) {
         return null;
@@ -65,6 +65,14 @@ function ValidationsTable({ showOwner = false, showModel = false, emptyMessage =
     const [result, setResult] = useState({ items: [], total: 0 });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    // standards proposed (titles of the models), read only for the model column
+    const [standards, setStandards] = useState([]);
+
+    useEffect(() => {
+        if (showModel) {
+            loadStandards().then((result) => setStandards(result.standards));
+        }
+    }, [showModel]);
 
     const load = useCallback(() => {
         setLoading(true);
@@ -129,7 +137,7 @@ function ValidationsTable({ showOwner = false, showModel = false, emptyMessage =
         },
         showModel && {
             name: 'Modèle',
-            cell: row => <span title={row.arguments && row.arguments.model}>{modelLabel(row)}</span>,
+            cell: row => <span title={row.arguments && row.arguments.model}>{modelLabel(row, standards)}</span>,
             grow: 2
         },
         {

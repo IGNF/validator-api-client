@@ -1,6 +1,9 @@
 import { describeArgument } from '../validationArguments';
-import standards from '../standards';
+import { buildStandards } from '../standards';
+import INDEXES from './model-indexes.json';
 import { standardArguments } from '../../components/ValidationForm';
+
+const { standards } = buildStandards(INDEXES);
 
 describe('validationArguments', () => {
     test('every argument sent with a standard has a label and a description', () => {

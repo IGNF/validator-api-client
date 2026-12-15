@@ -11,6 +11,11 @@ import { AUTH_LOADING } from '../../api/getCurrentUser';
 
 jest.mock('../../api/deleteValidationById');
 jest.mock('../../api/listValidations');
+jest.mock('../../data/standards', () => ({ ...jest.requireActual('../../data/standards'), loadStandards: jest.fn() }));
+import { buildStandards, loadStandards } from '../../data/standards';
+// lists of models published by the configuration repositories
+import INDEXES from '../../data/__tests__/model-indexes.json';
+const { standards } = buildStandards(INDEXES);
 
 const ANONYMOUS = { loading: false, enabled: true, authenticated: false, user: null, loginUrl: '/login', logoutUrl: '/logout' };
 const USER = { ...ANONYMOUS, authenticated: true, user: { name: 'jdoe', is_admin: false } };
@@ -54,6 +59,8 @@ beforeAll(() => {
 beforeEach(() => {
     listValidations.mockReset();
     listValidations.mockResolvedValue(PAGE);
+    loadStandards.mockReset();
+    loadStandards.mockResolvedValue({ standards, unavailable: [] });
 });
 
 describe('Admin', () => {

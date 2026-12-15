@@ -4,10 +4,42 @@ import { MemoryRouter } from 'react-router-dom';
 
 import AuthContext from '../AuthContext';
 import ValidationForm from '../ValidationForm';
-import standards from '../../data/standards';
 import uploadDataset from '../../api/uploadDataset';
 
 jest.mock('../../api/uploadDataset');
+jest.mock('../../data/modelDefaults');
+jest.mock('../../data/standards', () => ({ ...jest.requireActual('../../data/standards'), loadStandards: jest.fn() }));
+import { buildStandards, loadStandards } from '../../data/standards';
+// lists of models published by the configuration repositories
+import INDEXES from '../../data/__tests__/model-indexes.json';
+const { standards } = buildStandards(INDEXES);
+import { fetchModelArguments } from '../../data/modelDefaults';
+
+// default options of the models, as read from their files.json
+const PPR_COMPLEXITY = '[[50000, 500, 500, 0.1, 50000], [200000, 1000, 1000, 1, 50000]]';
+const DGPR_MODEL_ARGUMENTS = {
+    'plugins': 'DGPR',
+    'encoding': 'LATIN1',
+    'dgpr-tolerance': 10,
+    'dgpr-simplify': 2,
+    'dgpr-skip-inclusion': true,
+    'dgpr-skip-graph-topology': true,
+    'complexity-tolerance': '[[-1, 500, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]'
+};
+const MODEL_ARGUMENTS = {};
+standards.forEach((standard) => {
+    if (standard.category.startsWith('PPR - ')) {
+        MODEL_ARGUMENTS[standard.url] = { 'complexity-tolerance': PPR_COMPLEXITY, 'min-size-tolerance': '[[-1, -1, -1], [1, 1, 25]]' };
+    } else if (standard.category.startsWith('DGPR - ')) {
+        MODEL_ARGUMENTS[standard.url] = DGPR_MODEL_ARGUMENTS;
+    }
+});
+
+// the arguments of the model are read when a standard is selected
+const selectStandard = async (index) => {
+    fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+    await waitFor(() => expect(screen.getByRole('button', { name: /Valider|Téléversement/ })).toBeEnabled());
+};
 
 function selectFile(name, size) {
     const file = new File(['PK'], name, { type: 'application/zip' });
@@ -17,30 +49,36 @@ function selectFile(name, size) {
     fireEvent.change(document.getElementById('fileInput'), { target: { files: [file] } });
 }
 
-function renderForm() {
-    return render(
+// the standards are read when the form is displayed
+async function renderForm() {
+    render(
         <MemoryRouter>
             <ValidationForm />
         </MemoryRouter>
     );
+    await waitFor(() => expect(document.getElementById('standardSelect')).toBeEnabled());
 }
 
 describe('ValidationForm', () => {
     beforeEach(() => {
         global.fetch = jest.fn();
         uploadDataset.mockReset();
+        fetchModelArguments.mockReset();
+        fetchModelArguments.mockImplementation((url) => Promise.resolve(MODEL_ARGUMENTS[url] || {}));
+        loadStandards.mockReset();
+        loadStandards.mockResolvedValue({ standards, unavailable: [] });
     });
 
-    it('warns as soon as a file with an invalid name is selected', () => {
-        renderForm();
+    it('warns as soon as a file with an invalid name is selected', async () => {
+        await renderForm();
 
         selectFile('mon jeu de données.zip');
 
         expect(screen.getByText(/^Nom de fichier invalide/)).toBeInTheDocument();
     });
 
-    it('does not upload a file with an invalid name', () => {
-        renderForm();
+    it('does not upload a file with an invalid name', async () => {
+        await renderForm();
         selectFile('..zip');
 
         fireEvent.submit(document.querySelector('form'));
@@ -49,8 +87,8 @@ describe('ValidationForm', () => {
         expect(screen.getByText(/^Nom de fichier invalide/)).toBeInTheDocument();
     });
 
-    it('does not upload a file larger than the maximum size', () => {
-        renderForm();
+    it('does not upload a file larger than the maximum size', async () => {
+        await renderForm();
 
         const label = document.querySelector('label[for="fileInput"]');
         expect(label).toHaveTextContent('Choisissez une archive sur votre ordinateur...Archive .zip de 300 Mo maximum.');
@@ -70,7 +108,7 @@ describe('ValidationForm', () => {
             status: 400,
             json: () => Promise.resolve({ message: 'Dataset must be in a compressed [.zip] file' }),
         });
-        renderForm();
+        await renderForm();
         selectFile('PLU_2026.zip');
 
         fireEvent.submit(document.querySelector('form'));
@@ -84,13 +122,12 @@ describe('ValidationForm', () => {
         expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
     });
 
-    it('sends the default arguments of the standard without modifying them', async () => {
-        const index = standards.findIndex((standard) => standard.plugins === 'DGPR');
-        const defaultArguments = { ...standards[index].defaultArguments };
+    it('sends the default options of the model of the standard', async () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('DGPR - '));
         uploadDataset.mockResolvedValue({ ok: true, status: 201, json: () => Promise.resolve({ uid: 'abc' }) });
         global.fetch.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ uid: 'abc' }) });
-        renderForm();
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        await renderForm();
+        await selectStandard(index);
         selectFile('dgpr.zip');
 
         fireEvent.submit(document.querySelector('form'));
@@ -99,22 +136,20 @@ describe('ValidationForm', () => {
         const [url, options] = global.fetch.mock.calls[0];
         expect(url).toContain('/validations/abc');
         expect(JSON.parse(options.body)).toEqual({
-            ...defaultArguments,
+            ...DGPR_MODEL_ARGUMENTS,
             srs: 'EPSG:2154',
             model: standards[index].url,
-            plugins: 'DGPR',
         });
-        expect(standards[index].defaultArguments).toEqual(defaultArguments);
     });
 
     it('sends the arguments set with the "Paramétrer" buttons, and forgets them when the standard changes', async () => {
         const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
         uploadDataset.mockResolvedValue({ ok: true, status: 201, json: () => Promise.resolve({ uid: 'abc' }) });
         global.fetch.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ uid: 'abc' }) });
-        renderForm();
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        await renderForm();
+        await selectStandard(index);
 
-        // default value of the PPR standard, then the Carto DI values
+        // default value of the PPR model, then the Carto DI values
         const details = screen.getByText('Paramètres du modèle').closest('details');
         fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
         fireEvent.change(within(details).getByLabelText('Longueur minimale d\'un linéaire (m) - avertissement'), { target: { value: '5' } });
@@ -127,31 +162,30 @@ describe('ValidationForm', () => {
 
         await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
         expect(JSON.parse(global.fetch.mock.calls[0][1].body)['min-size-tolerance']).toBe('[[-1, 5, 100], [1, 1, 25]]');
-        // the standard itself is unchanged
-        expect(standards[index].defaultArguments['min-size-tolerance']).toBe('[[-1, -1, -1], [1, 1, 25]]');
     });
 
-    it('forgets the arguments set by the user when the standard changes', () => {
+    it('forgets the arguments set by the user when the standard changes', async () => {
         const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
-        const other = standards.findIndex((standard) => standard.plugins === 'DGPR');
-        renderForm();
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        const other = standards.findIndex((standard) => standard.category.startsWith('GPU - '));
+        await renderForm();
+        await selectStandard(index);
         const details = screen.getByText('Paramètres du modèle').closest('details');
         fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
         fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - erreur'), { target: { value: '50' } });
         fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
         expect(within(details).getByText('(modifié)')).toBeInTheDocument();
 
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(other) } });
+        await selectStandard(other);
 
         expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
-        expect(within(details).getByText('non défini : aucun contrôle')).toBeInTheDocument();
+        // the other model sets no threshold : both are undefined
+        expect(within(details).getAllByText('non défini : aucun contrôle')).toHaveLength(2);
     });
 
-    it('restores the default value of the standard', () => {
+    it('restores the default value of the standard', async () => {
         const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
-        renderForm();
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        await renderForm();
+        await selectStandard(index);
         const details = screen.getByText('Paramètres du modèle').closest('details');
 
         fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
@@ -165,11 +199,11 @@ describe('ValidationForm', () => {
         expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
     });
 
-    it('displays the model and the arguments of the selected standard', () => {
-        const index = standards.findIndex((standard) => standard.plugins === 'DGPR');
-        renderForm();
+    it('displays the model and the arguments of the selected standard', async () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('DGPR - '));
+        await renderForm();
 
-        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+        await selectStandard(index);
 
         const details = screen.getByText('Paramètres du modèle').closest('details');
         const value = (label) => within(details).getByText(label).closest('tr').querySelectorAll('td')[0];
@@ -180,6 +214,57 @@ describe('ValidationForm', () => {
         expect(value('Contrôle d\'inclusion entre scénarios')).toHaveTextContent('désactivé');
         expect(within(details).getByText('Sommets maximum')).toBeInTheDocument();
         expect(within(details).queryByText('Projection')).not.toBeInTheDocument();
+    });
+
+    it('does not send the form while the options of the model are being read, and says when they are unavailable', async () => {
+        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
+        let rejectModel;
+        fetchModelArguments.mockImplementation(() => new Promise((resolve, reject) => { rejectModel = reject; }));
+        await renderForm();
+        fireEvent.change(document.getElementById('standardSelect'), { target: { value: String(index) } });
+
+        expect(screen.getByRole('button', { name: 'Valider' })).toBeDisabled();
+        expect(screen.getByText('Lecture des options du modèle...')).toBeInTheDocument();
+
+        await act(async () => rejectModel(new Error('HTTP 404')));
+        expect(screen.getByRole('button', { name: 'Valider' })).toBeEnabled();
+        expect(screen.getByText(/Options par défaut du modèle indisponibles/)).toBeInTheDocument();
+    });
+
+    it('proposes the models read from the repositories, by category', async () => {
+        let resolveStandards;
+        loadStandards.mockReturnValue(new Promise((resolve) => { resolveStandards = resolve; }));
+        render(<MemoryRouter><ValidationForm /></MemoryRouter>);
+
+        expect(screen.getByText('Chargement des modèles...')).toBeInTheDocument();
+        expect(document.getElementById('standardSelect')).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Valider' })).toBeDisabled();
+
+        await act(async () => resolveStandards({ standards, unavailable: [] }));
+        const canalisations = document.querySelector('optgroup[label="Canalisations"]');
+        expect(within(canalisations).getByRole('option')).toHaveTextContent('Données transporteur');
+        expect(screen.queryByText('Chargement des modèles...')).not.toBeInTheDocument();
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Valider' })).toBeEnabled());
+    });
+
+    it('says which categories are unavailable', async () => {
+        loadStandards.mockResolvedValue(buildStandards({ ...INDEXES, 'validator-config-pcrs': null }));
+        await renderForm();
+
+        expect(screen.getByText('Modèles momentanément indisponibles : PCRS - Plan corps de rue simplifié.')).toBeInTheDocument();
+        expect(document.querySelector('optgroup[label="PCRS - Plan corps de rue simplifié"]')).toBeNull();
+    });
+
+    it('can not validate when no list of models can be read', async () => {
+        loadStandards.mockResolvedValue(buildStandards({}));
+        render(<MemoryRouter><ValidationForm /></MemoryRouter>);
+
+        expect(await screen.findByText(/^Liste des modèles de données indisponible/)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Valider' })).toBeDisabled();
+        selectFile('PLU_2026.zip');
+        fireEvent.submit(document.querySelector('form'));
+        expect(screen.getByText('Aucun modèle de données sélectionné')).toBeInTheDocument();
+        expect(uploadDataset).not.toHaveBeenCalled();
     });
 
     it('asks the anonymous users to log in when the authentication is enabled', () => {
@@ -218,7 +303,7 @@ describe('ValidationForm', () => {
         });
         let resolvePatch;
         global.fetch.mockReturnValue(new Promise((resolve) => { resolvePatch = resolve; }));
-        renderForm();
+        await renderForm();
         selectFile('PLU_2026.zip');
 
         fireEvent.submit(document.querySelector('form'));

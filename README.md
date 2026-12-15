@@ -14,6 +14,23 @@ Démonstrateur pour appel à l'API [IGNF/validator-api](https://github.com/IGNF/
 * Visualiser le résultat d'une validation en connaissant son identifiant
 * Télécharger les résultats
 
+## Modèles proposés
+
+Le formulaire propose tous les modèles publiés par les dépôts de configuration
+(`validator-config-gpu`, `-ppr`, `-dgpr`, `-pcrs`, `-naviforest`) : le navigateur lit la liste de chaque
+dépôt sur GitHub Pages (`https://ignf.github.io/<dépôt>/api/models.json`, écrite par `vce site` de
+validator-config-editor ≥ 0.3.4), puis les options par défaut du modèle choisi (`config/<dossier>/files.json`).
+Un modèle ajouté à un dépôt apparaît donc sans modifier le client.
+
+Dans [src/data/standards.js](src/data/standards.js) :
+
+* `HIDDEN` : modèles à ne pas proposer (nom de dossier) ;
+* `SOURCES` : catégories de la liste, avec leur dépôt, éventuellement les seuls modèles qu'elles prennent
+  (`models`), des titres d'affichage (`titles`) et des arguments propres à l'API (`defaultArguments`).
+
+Un dépôt injoignable est signalé sous la liste, et ses modèles ne sont pas proposés. La CSP de la page doit
+autoriser `https://ignf.github.io` (`connect-src`).
+
 ## Développement
 
 Prérequis : Node.js 22 ou plus, et une instance de [IGNF/validator-api](https://github.com/IGNF/validator-api) (par défaut sur `https://127.0.0.1:8001`).

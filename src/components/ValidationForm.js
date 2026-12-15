@@ -9,7 +9,8 @@ import ValidationArguments from './ValidationArguments';
 import readJsonResponse from '../api/readJsonResponse';
 import uploadDataset from '../api/uploadDataset';
 import { formatSize, getFileSizeError, getFilenameError } from '../data/datasetName';
-import standards from '../data/standards';
+import { fetchModelArguments } from '../data/modelDefaults';
+import { loadStandards } from '../data/standards';
 import { OPTIONAL_ARGUMENTS } from '../data/validationArguments';
 
 import projections from '../data/projection.json';
@@ -21,27 +22,30 @@ import "./ValidationForm.css";
 /*
  * Standards grouped by category, keeping their index in `standards` as option value.
  */
-const standardGroups = standards.reduce(function (groups, standard, index) {
-    let group = groups.find((g) => g.label === standard.category);
-    if (!group) {
-        group = { label: standard.category, options: [] };
-        groups.push(group);
-    }
-    group.options.push({ standard, index });
-    return groups;
-}, []);
+function groupStandards(standards) {
+    return standards.reduce(function (groups, standard, index) {
+        let group = groups.find((g) => g.label === standard.category);
+        if (!group) {
+            group = { label: standard.category, options: [] };
+            groups.push(group);
+        }
+        group.options.push({ standard, index });
+        return groups;
+    }, []);
+}
 
 /**
- * Arguments sent to the API for a standard (except the projection chosen by the user).
+ * Arguments sent to the API for a standard (except the projection chosen by the user) :
+ * those of the standard, then the default options of its model (plugins, encoding, thresholds...).
  * Returns a new object : defaultArguments is shared by all the validations of the standard.
  *
  * @param {Object} standard
+ * @param {Object} [modelArguments] default options of the model, as arguments (see modelDefaults.js)
  * @returns {Object}
  */
-export function standardArguments(standard) {
-    return Object.assign({}, standard.defaultArguments, {
-        model: standard.url,
-        plugins: standard.plugins
+export function standardArguments(standard, modelArguments = {}) {
+    return Object.assign({}, standard.defaultArguments, modelArguments, {
+        model: standard.url
     });
 }
 
@@ -51,10 +55,11 @@ export function standardArguments(standard) {
  *
  * @param {Object} standard
  * @param {Object} overrides values set by the user, by argument name
+ * @param {Object} [modelArguments] default options of the model
  * @returns {Object}
  */
-export function validationArguments(standard, overrides) {
-    return Object.assign(standardArguments(standard), overrides);
+export function validationArguments(standard, overrides, modelArguments = {}) {
+    return Object.assign(standardArguments(standard, modelArguments), overrides);
 }
 
 /**
@@ -79,9 +84,16 @@ class ValidationForm extends React.Component {
         this.state = {
             file: null,
             srs: "EPSG:2154",
+            // standards read from the configuration repositories (null while loading, see standards.js)
+            standards: null,
+            // categories whose repository can't be read
+            unavailable: [],
             standardIndex: 0,
             // arguments set by the user for the selected standard, by name
             overrides: {},
+            // default options of the model of the selected standard : 'loading', 'ready' or 'unavailable'
+            modelStatus: 'loading',
+            modelArguments: {},
             uid: null,
             error: null,
             patience: false,
@@ -99,9 +111,52 @@ class ValidationForm extends React.Component {
         this.onResetArgument = this.onResetArgument.bind(this);
     }
 
+    componentDidMount() {
+        loadStandards().then(({ standards, unavailable }) => {
+            this.setState({ standards, unavailable });
+            if (standards.length > 0) {
+                this.loadModelArguments(this.state.standardIndex, standards);
+            }
+        });
+    }
+
+    /**
+     * Selected standard, undefined while the standards are being read or if none can be read.
+     */
+    selectedStandard() {
+        return this.state.standards ? this.state.standards[this.state.standardIndex] : undefined;
+    }
+
+    /**
+     * Read the default options of the model of a standard. A late answer for a standard that is no longer
+     * selected is ignored.
+     */
+    loadModelArguments(index, standards = this.state.standards) {
+        this.setState({ modelStatus: 'loading', modelArguments: {} });
+        fetchModelArguments(standards[index].url).then(
+            (modelArguments) => {
+                if (Number(this.state.standardIndex) === Number(index)) {
+                    this.setState({ modelStatus: 'ready', modelArguments });
+                }
+            },
+            () => {
+                if (Number(this.state.standardIndex) === Number(index)) {
+                    this.setState({ modelStatus: 'unavailable', modelArguments: {} });
+                }
+            }
+        );
+    }
+
 
     async handleSubmit(event) {
         event.preventDefault();
+
+        if (!this.selectedStandard()) {
+            this.setState({
+                error: 'Aucun modèle de données sélectionné'
+            });
+            return;
+        }
 
         if (this.state.file == null) {
             this.setState({
@@ -160,13 +215,14 @@ class ValidationForm extends React.Component {
             standardIndex: event.target.value,
             overrides: {}
         });
+        this.loadModelArguments(event.target.value);
     }
 
     onChangeArgument(name, value) {
         this.setState((state) => {
             const { [name]: removed, ...overrides } = state.overrides;
             // a value equal to the default one of the standard is not an override
-            if (value === standardArguments(standards[state.standardIndex])[name]) {
+            if (value === standardArguments(state.standards[state.standardIndex], state.modelArguments)[name]) {
                 return { overrides };
             }
             return { overrides: { ...overrides, [name]: value } };
@@ -233,8 +289,8 @@ class ValidationForm extends React.Component {
     patchValidation(uid) {
         const url = `${config.validatorApiUrl}/validations/${uid}`;
 
-        const standard = standards[this.state.standardIndex];
-        const args = Object.assign(validationArguments(standard, this.state.overrides), {
+        const standard = this.selectedStandard();
+        const args = Object.assign(validationArguments(standard, this.state.overrides, this.state.modelArguments), {
             srs: this.state.srs
         });
 
@@ -251,11 +307,21 @@ class ValidationForm extends React.Component {
      * Arguments sent with the selected standard (the projection is chosen below).
      */
     renderStandard() {
+        const standard = this.selectedStandard();
+        if (!standard) {
+            return null;
+        }
         return (
             <details>
                 <summary>Paramètres du modèle</summary>
+                {this.state.modelStatus === 'loading' && <p className="text-muted">Lecture des options du modèle...</p>}
+                {this.state.modelStatus === 'unavailable' && (
+                    <p className="text-muted">
+                        Options par défaut du modèle indisponibles : le validateur les appliquera lui-même, sauf celles que vous modifiez ici.
+                    </p>
+                )}
                 <ValidationArguments
-                    args={validationArguments(standards[this.state.standardIndex], this.state.overrides)}
+                    args={validationArguments(standard, this.state.overrides, this.state.modelArguments)}
                     onChange={this.onChangeArgument}
                     onReset={this.onResetArgument}
                     modified={Object.keys(this.state.overrides)}
@@ -289,7 +355,10 @@ class ValidationForm extends React.Component {
         let error = <span />
         if (this.state.error) {
             error = <div className="alert alert-danger">{this.state.error}</div>;
+        } else if (this.state.standards && this.state.standards.length === 0) {
+            error = <div className="alert alert-danger">Liste des modèles de données indisponible : réessayez plus tard.</div>;
         }
+        const standards = this.state.standards || [];
 
         return (
             <div className="container-fluid">
@@ -299,8 +368,9 @@ class ValidationForm extends React.Component {
                     <div className="form-group row">
                         <label htmlFor="standardSelect" className="col-sm-4 col-form-label">Sélectionnez un modèle de données</label>
                         <div className="col-sm-8">
-                            <select className="form-control" name="model" id="standardSelect" onChange={this.onChangeStandard} disabled={this.state.patience}>
-                                {standardGroups.map((group) => (
+                            <select className="form-control" name="model" id="standardSelect" onChange={this.onChangeStandard} disabled={this.state.patience || standards.length === 0}>
+                                {this.state.standards === null && <option>Chargement des modèles...</option>}
+                                {groupStandards(standards).map((group) => (
                                     <optgroup key={group.label} label={group.label}>
                                         {group.options.map(({ standard, index }) => (
                                             <option key={index} value={index}>
@@ -310,6 +380,11 @@ class ValidationForm extends React.Component {
                                     </optgroup>
                                 ))}
                             </select>
+                            {this.state.unavailable.length > 0 && (
+                                <small className="form-text text-muted">
+                                    Modèles momentanément indisponibles : {this.state.unavailable.join(', ')}.
+                                </small>
+                            )}
                         </div>
                     </div>
                     {/* whole width : the arguments table is hard to read in the column of the select */}
@@ -342,7 +417,7 @@ class ValidationForm extends React.Component {
                     </div>
 
                     <div className="form-group text-center">
-                        <button type="submit" name="archive" className="btn btn--plain btn--primary btn-width--lg" disabled={this.state.patience}>
+                        <button type="submit" name="archive" className="btn btn--plain btn--primary btn-width--lg" disabled={this.state.patience || !this.selectedStandard() || this.state.modelStatus === 'loading'}>
                             {this.state.patience ? 'Téléversement en cours...' : 'Valider'}
                         </button>
                         {this.renderProgress()}
