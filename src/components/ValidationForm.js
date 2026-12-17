@@ -11,7 +11,6 @@ import uploadDataset from '../api/uploadDataset';
 import { formatSize, getFileSizeError, getFilenameError } from '../data/datasetName';
 import { fetchModelArguments } from '../data/modelDefaults';
 import { loadStandards } from '../data/standards';
-import { OPTIONAL_ARGUMENTS } from '../data/validationArguments';
 
 import projections from '../data/projection.json';
 
@@ -50,19 +49,6 @@ export function standardArguments(standard, modelArguments = {}) {
 }
 
 /**
- * Arguments sent to the API : those of the standard, overridden by the values set by the user
- * (see the "Paramétrer" buttons).
- *
- * @param {Object} standard
- * @param {Object} overrides values set by the user, by argument name
- * @param {Object} [modelArguments] default options of the model
- * @returns {Object}
- */
-export function validationArguments(standard, overrides, modelArguments = {}) {
-    return Object.assign(standardArguments(standard, modelArguments), overrides);
-}
-
-/**
  * Error message if the file can't be accepted by the API (name or size), null otherwise.
  *
  * @param {File} file
@@ -89,8 +75,6 @@ class ValidationForm extends React.Component {
             // categories whose repository can't be read
             unavailable: [],
             standardIndex: 0,
-            // arguments set by the user for the selected standard, by name
-            overrides: {},
             // default options of the model of the selected standard : 'loading', 'ready' or 'unavailable'
             modelStatus: 'loading',
             modelArguments: {},
@@ -107,8 +91,6 @@ class ValidationForm extends React.Component {
         this.onChangeFile = this.onChangeFile.bind(this);
         this.onChangeStandard = this.onChangeStandard.bind(this);
         this.onChangeSrs = this.onChangeSrs.bind(this);
-        this.onChangeArgument = this.onChangeArgument.bind(this);
-        this.onResetArgument = this.onResetArgument.bind(this);
     }
 
     componentDidMount() {
@@ -210,30 +192,10 @@ class ValidationForm extends React.Component {
     }
 
     onChangeStandard(event) {
-        // the values set by the user are those of the previous standard
         this.setState({
-            standardIndex: event.target.value,
-            overrides: {}
+            standardIndex: event.target.value
         });
         this.loadModelArguments(event.target.value);
-    }
-
-    onChangeArgument(name, value) {
-        this.setState((state) => {
-            const { [name]: removed, ...overrides } = state.overrides;
-            // a value equal to the default one of the standard is not an override
-            if (value === standardArguments(state.standards[state.standardIndex], state.modelArguments)[name]) {
-                return { overrides };
-            }
-            return { overrides: { ...overrides, [name]: value } };
-        });
-    }
-
-    onResetArgument(name) {
-        this.setState((state) => {
-            const { [name]: removed, ...overrides } = state.overrides;
-            return { overrides };
-        });
     }
 
     onChangeSrs(event) {
@@ -290,7 +252,7 @@ class ValidationForm extends React.Component {
         const url = `${config.validatorApiUrl}/validations/${uid}`;
 
         const standard = this.selectedStandard();
-        const args = Object.assign(validationArguments(standard, this.state.overrides, this.state.modelArguments), {
+        const args = Object.assign(standardArguments(standard, this.state.modelArguments), {
             srs: this.state.srs
         });
 
@@ -304,7 +266,8 @@ class ValidationForm extends React.Component {
     }
 
     /**
-     * Arguments sent with the selected standard (the projection is chosen below).
+     * Arguments sent with the selected standard, read-only : they are those of the model
+     * (the projection is chosen below).
      */
     renderStandard() {
         const standard = this.selectedStandard();
@@ -317,16 +280,10 @@ class ValidationForm extends React.Component {
                 {this.state.modelStatus === 'loading' && <p className="text-muted">Lecture des options du modèle...</p>}
                 {this.state.modelStatus === 'unavailable' && (
                     <p className="text-muted">
-                        Options par défaut du modèle indisponibles : le validateur les appliquera lui-même, sauf celles que vous modifiez ici.
+                        Options par défaut du modèle indisponibles : le validateur les appliquera lui-même.
                     </p>
                 )}
-                <ValidationArguments
-                    args={validationArguments(standard, this.state.overrides, this.state.modelArguments)}
-                    onChange={this.onChangeArgument}
-                    onReset={this.onResetArgument}
-                    modified={Object.keys(this.state.overrides)}
-                    optional={OPTIONAL_ARGUMENTS}
-                />
+                <ValidationArguments args={standardArguments(standard, this.state.modelArguments)} />
             </details>
         );
     }

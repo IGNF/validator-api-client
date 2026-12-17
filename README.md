@@ -22,6 +22,9 @@ dépôt sur GitHub Pages (`https://ignf.github.io/<dépôt>/api/models.json`, é
 validator-config-editor ≥ 0.3.4), puis les options par défaut du modèle choisi (`config/<dossier>/files.json`).
 Un modèle ajouté à un dépôt apparaît donc sans modifier le client.
 
+Le formulaire affiche les options que le modèle définit (« Paramètres du modèle ») et les envoie telles
+quelles : l'utilisateur ne peut pas les modifier. Pour en changer une, modifier le `defaultOptions` du modèle.
+
 Dans [src/data/standards.js](src/data/standards.js) :
 
 * `HIDDEN` : modèles à ne pas proposer (nom de dossier) ;

@@ -22,8 +22,6 @@ const DGPR_MODEL_ARGUMENTS = {
     'encoding': 'LATIN1',
     'dgpr-tolerance': 10,
     'dgpr-simplify': 2,
-    'dgpr-skip-inclusion': true,
-    'dgpr-skip-graph-topology': true,
     'complexity-tolerance': '[[-1, 500, 500, 0.1, 50000], [200000, 1000, 1000, 10, 50000]]'
 };
 const MODEL_ARGUMENTS = {};
@@ -142,61 +140,24 @@ describe('ValidationForm', () => {
         });
     });
 
-    it('sends the arguments set with the "Paramétrer" buttons, and forgets them when the standard changes', async () => {
-        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
-        uploadDataset.mockResolvedValue({ ok: true, status: 201, json: () => Promise.resolve({ uid: 'abc' }) });
-        global.fetch.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({ uid: 'abc' }) });
+    it('displays the arguments of the model read-only, and only those the model defines', async () => {
+        const ppr = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
+        const gpu = standards.findIndex((standard) => standard.category.startsWith('GPU - '));
         await renderForm();
-        await selectStandard(index);
-
-        // default value of the PPR model, then the Carto DI values
-        const details = screen.getByText('Paramètres du modèle').closest('details');
-        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
-        fireEvent.change(within(details).getByLabelText('Longueur minimale d\'un linéaire (m) - avertissement'), { target: { value: '5' } });
-        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - avertissement'), { target: { value: '100' } });
-        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
-        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
-
-        selectFile('ppr.zip');
-        fireEvent.submit(document.querySelector('form'));
-
-        await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
-        expect(JSON.parse(global.fetch.mock.calls[0][1].body)['min-size-tolerance']).toBe('[[-1, 5, 100], [1, 1, 25]]');
-    });
-
-    it('forgets the arguments set by the user when the standard changes', async () => {
-        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
-        const other = standards.findIndex((standard) => standard.category.startsWith('GPU - '));
-        await renderForm();
-        await selectStandard(index);
-        const details = screen.getByText('Paramètres du modèle').closest('details');
-        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
-        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - erreur'), { target: { value: '50' } });
-        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
-        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
-
-        await selectStandard(other);
-
-        expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
-        // the other model sets no threshold : both are undefined
-        expect(within(details).getAllByText('non défini : aucun contrôle')).toHaveLength(2);
-    });
-
-    it('restores the default value of the standard', async () => {
-        const index = standards.findIndex((standard) => standard.category.startsWith('PPR - '));
-        await renderForm();
-        await selectStandard(index);
+        await selectStandard(ppr);
         const details = screen.getByText('Paramètres du modèle').closest('details');
 
-        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
-        fireEvent.change(within(details).getByLabelText('Aire minimale d\'un polygone (m²) - erreur'), { target: { value: '50' } });
-        fireEvent.click(within(details).getByRole('button', { name: 'Valider' }));
-        expect(within(details).getByText('(modifié)')).toBeInTheDocument();
+        expect(within(details).getByText('Seuils de taille minimale')).toBeInTheDocument();
+        expect(within(details).queryAllByRole('button')).toHaveLength(0);
+        expect(details.querySelectorAll('input, select')).toHaveLength(0);
 
-        fireEvent.click(within(details).getByRole('button', { name: 'Paramétrer Seuils de taille minimale' }));
-        fireEvent.click(within(details).getByRole('button', { name: 'Rétablir la valeur par défaut' }));
+        // this model sets no threshold : nothing is displayed for them
+        await selectStandard(gpu);
 
-        expect(within(details).queryByText('(modifié)')).not.toBeInTheDocument();
+        expect(within(details).getByText('Modèle')).toBeInTheDocument();
+        expect(within(details).queryByText('Seuils de taille minimale')).not.toBeInTheDocument();
+        expect(within(details).queryByText('Seuils de complexité')).not.toBeInTheDocument();
+        expect(within(details).queryByText(/non défini/)).not.toBeInTheDocument();
     });
 
     it('displays the model and the arguments of the selected standard', async () => {
@@ -211,7 +172,8 @@ describe('ValidationForm', () => {
         expect(value('Modèle').querySelector('a')).toHaveAttribute('href', standards[index].url);
         expect(value('Plugins')).toHaveTextContent('DGPR');
         expect(value('Tolérance de comparaison')).toHaveTextContent('10 unités de la projection');
-        expect(value('Contrôle d\'inclusion entre scénarios')).toHaveTextContent('désactivé');
+        // not declared by the model : the control is performed, nothing to display
+        expect(within(details).queryByText('Contrôle d\'inclusion entre scénarios')).not.toBeInTheDocument();
         expect(within(details).getByText('Sommets maximum')).toBeInTheDocument();
         expect(within(details).queryByText('Projection')).not.toBeInTheDocument();
     });
